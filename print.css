@@ -1,0 +1,203 @@
+.desk,
+.desk * {
+  box-sizing: border-box;
+}
+.desk,
+.panel,
+.proof,
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+.desk {
+  height: 100vh;
+  background: var(--mui-surface);
+  color: var(--mui-text);
+  font-size: 14px;
+}
+.row,
+.mark,
+.desk button,
+.work,
+.stage {
+  display: flex;
+  align-items: center;
+}
+.row {
+  gap: 10px;
+}
+.bar {
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--mui-divider);
+  flex-shrink: 0;
+}
+.mark {
+  width: 36px;
+  height: 36px;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--mui-selected);
+  color: var(--mui-on-selected);
+}
+.title {
+  font-size: 22px;
+  flex: 1;
+}
+.grow,
+.group button {
+  flex: 1;
+}
+.desk button,
+.desk input,
+.desk textarea {
+  font: inherit;
+  color: var(--mui-text);
+  border: 1px solid var(--mui-divider);
+  border-radius: 8px;
+  background: var(--mui-surface);
+  padding: 9px 12px;
+  min-width: 0;
+}
+.desk button {
+  appearance: none;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  min-height: 36px;
+  font-weight: 600;
+}
+.desk button:hover {
+  background: var(--mui-hover);
+}
+.desk button:disabled {
+  color: var(--mui-text-disabled);
+  cursor: default;
+}
+.desk button.primary {
+  background: var(--mui-primary-main);
+  color: var(--mui-primary-contrast);
+}
+.desk button.primary:disabled {
+  background: var(--mui-disabled);
+  color: var(--mui-on-disabled);
+}
+.desk input,
+.desk textarea {
+  width: 100%;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.desk textarea {
+  height: 120px;
+}
+.desk input:focus,
+.desk textarea:focus,
+.desk button:focus-visible {
+  outline: 2px solid var(--mui-primary-main);
+}
+.work {
+  flex: 1;
+  align-items: stretch;
+  min-height: 0;
+}
+.panel,
+.proof {
+  overflow-y: auto;
+  gap: 14px;
+  padding: 22px;
+  min-width: 0;
+}
+.panel {
+  width: 390px;
+  border-right: 1px solid var(--mui-divider);
+}
+.panel > *,
+.proof > * {
+  flex-shrink: 0;
+}
+.section {
+  border-top: 1px solid var(--mui-divider);
+  padding-top: 18px;
+  margin-top: 4px;
+}
+.stack {
+  gap: 12px;
+}
+.group {
+  padding: 3px;
+  gap: 4px;
+  background: var(--mui-surface-container);
+  border-radius: 10px;
+}
+.group button {
+  background: transparent;
+  border: 0;
+}
+.desk button.active,
+.notice {
+  background: var(--mui-selected);
+  color: var(--mui-on-selected);
+}
+.notice {
+  padding: 12px 22px;
+}
+.proof {
+  flex: 1;
+  background: var(--mui-surface-container);
+}
+.stage,
+.center {
+  justify-content: center;
+}
+.stage {
+  flex: 1;
+  min-height: 200px;
+}
+.sheet {
+  display: block;
+  object-fit: contain;
+  box-shadow: 0 3px 14px #0002;
+}
+.help {
+  color: var(--mui-text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+@media (max-width: 759px) {
+  .work {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .panel,
+  .proof {
+    width: 100%;
+    padding: 14px;
+    overflow-y: auto;
+    flex: 1;
+  }
+  .bar {
+    padding: 10px;
+  }
+  .row {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .desk button {
+    padding: 8px;
+  }
+  .mark {
+    display: none;
+  }
+}
+
+.desk .hidden {
+  display: none;
+}
+.tabs {
+  margin: 4px 12px;
+  flex-shrink: 0;
+}
+.desk strong {
+  font-weight: 650;
+}

@@ -1,0 +1,42 @@
+[app]
+id = "print"
+source = "app.tsx"
+api = 1
+sequence = 1
+ui = true
+
+[dependencies]
+"ziran/bytes" = "088119b7cfea01cd8d94c22e28276c6c62181f70"
+"ziran/color" = "77977752164767c3e52b0f095401023320abdd58"
+"ziran/host" = "4b8ff0335328e3eb10b80df78f8194800eaa1f50"
+"ziran/i18n" = "4da0b39e4f75746bdc8908cbcb9ae10e74f1da17"
+"ziran/icons" = "fba8329b8fd4f6f04b749a4dc0e551b588b09c0a"
+"ziran/mui" = "34d969e6dcd5094d539c8f395682753cbb0f0c87"
+"ziran/pdf" = "f51c55a6fe8a1c29f6e012d0bda8c449c5f705fc"
+"ziran/print" = "6098d14cbe550c1f84b0c1151d328c9b73caf9c3"
+"ziran/react" = "b2fc898544c5d8cb6802f529b0c2509860edfb86"
+"ziran/scroll" = "2c150591b4e49c4d29c1cca4cccc9b9ebcd939e6"
+"ziran/storage" = "5a751f3d0a6a11fc064b93f194a1a6cb7b06cab6"
+"ziran/text" = "8ed1ff796124cff35e9a72dad2581802b06ed025"
+"ziran/theme" = "30732d10b1cc6abb7ddc532ed97c6a29cdb478a8"
+"ziran/time" = "e62d0bf31d833fb2c38124b0c1f28206ce1b39a9"
+"ziran/ui" = "d0225116e51ae7852475e389a57b521696caa308"
+"ziran/websocket" = "6ac2351763a17b3be7010d82b2d9ec5f7366210b"
+
+[sources]
+"ziran/bytes" = "../../ziran/modules/bytes"
+"ziran/color" = "../../ziran/modules/color"
+"ziran/host" = "../../ziran/modules/host"
+"ziran/i18n" = "../../ziran/modules/i18n"
+"ziran/icons" = "../../ziran/modules/icons"
+"ziran/mui" = "../../ziran/modules/mui"
+"ziran/pdf" = "../../ziran/modules/pdf"
+"ziran/print" = "../../ziran/modules/print"
+"ziran/react" = "../../ziran/modules/react"
+"ziran/scroll" = "../../ziran/modules/scroll"
+"ziran/storage" = "../../ziran/modules/storage"
+"ziran/text" = "../../ziran/modules/text"
+"ziran/theme" = "../../ziran/modules/theme"
+"ziran/time" = "../../ziran/modules/time"
+"ziran/ui" = "../../ziran/modules/ui"
+"ziran/websocket" = "../../ziran/modules/websocket"

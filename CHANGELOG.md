@@ -1,0 +1,6 @@
+# Changelog
+
+## Unreleased
+
+- Add the offline Print workspace with editable plain and ruled pages, local draft storage, paper and margin controls, and physical sheet previews.
+- Export single pages and folded booklets as PDFs. Require explicit confirmation before sending a job to the default printer.
