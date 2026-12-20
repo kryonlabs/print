@@ -3,8 +3,17 @@ import { createRoot } from "ziran/react";
 import { systemTheme } from "ziran/mui/system";
 import { Sheet } from "ziran/icons/lucide-react";
 import { documents, type DocumentWrite } from "ziran/storage/documents";
-import { exportBookPdf, previewBookSide, type BookPage } from "ziran/pdf/pdf";
-import { printBookPdf } from "ziran/print/print";
+import type { BookPage } from "ziran/pdf/pdf";
+import {
+  renderProof,
+  savePdf,
+  submitPdf,
+  paperChoices,
+  rotationControls,
+  proofImage,
+  navigation,
+  outputButton,
+} from "./workspace";
 import {
   initial,
   valid,
@@ -14,7 +23,6 @@ import {
   sides,
   arrange,
   type Draft,
-  type Paper,
 } from "./document";
 import font from "./lato.bin";
 import "ziran/mui/palette.css";
@@ -34,6 +42,7 @@ if (saved.ok && !saved.missing) {
   else warning.value = "Unreadable draft. Export to keep your changes.";
 } else if (!saved.ok)
   warning.value = "Local storage unavailable. Export to keep your changes.";
+let turns = 0;
 let index = 0,
   side = 0;
 let order = sides(draft.pages.length, draft.booklet);
@@ -57,7 +66,7 @@ function refresh(follow: boolean) {
         ? leafPage(draft.pages[n - 1], layout, draft.margin)
         : { caption: "", blank: true },
     );
-  image = previewBookSide(pair, font, layout);
+  image = renderProof({ pages: pair, font, layout }, 0, turns);
   confirm.value = "";
   status.value = "";
   revision.value++;
@@ -90,14 +99,14 @@ function output(print: boolean) {
   const layout = settings(draft);
   const pages = draft.pages.map((p) => leafPage(p, layout, draft.margin));
   const title = draft.pages[0].heading || "Print";
-  const path = exportBookPdf(arrange(pages, order), title, font, layout);
+  const path = savePdf({ pages: arrange(pages, order), font, layout }, title);
   if (!path) {
     status.value =
       "Export failed. Check text fit on every page and available storage.";
     return;
   }
   if (print)
-    status.value = printBookPdf(path, title, layout)
+    status.value = submitPdf(path, title, layout)
       ? "Sent to the default printer."
       : "Submission unconfirmed. PDF saved at " + path;
   else status.value = "Saved to " + path;
@@ -133,8 +142,8 @@ function insert(copy: boolean) {
   index++;
   edit();
 }
-function browse(delta: number) {
-  side += delta;
+function browse(selected: number) {
+  side = selected;
   const pair = order[side];
   if (pair[0] || pair[1]) index = (pair[0] || pair[1]) - 1;
   refresh(false);
@@ -145,7 +154,7 @@ function Workspace() {
     count = draft.pages.length;
   const size = dimensions(settings(draft));
   const w = draft.booklet ? 297 : size.width;
-  const ratio = w / size.height;
+  const ratio = turns % 2 ? size.height / w : w / size.height;
   const narrow = screen.width < 760;
   const width = Math.floor(
     Math.min(
@@ -160,7 +169,6 @@ function Workspace() {
     ),
   );
   const pair = order[side];
-  const papers: Paper[] = ["A3", "A4", "A5", "A6"];
   return (
     <main className={theme.className()} style={theme.style()} onFrame={frame}>
       <div className="desk">
@@ -169,21 +177,15 @@ function Workspace() {
             <Sheet size={22} />
           </div>
           <strong className="title">Print</strong>
-          <button
-            disabled={!image}
-            className="primary"
-            onClick={() => output(false)}
-          >
-            Export PDF
-          </button>
-          <button
-            disabled={!image}
-            onClick={() => {
+          {outputButton("Export PDF", !image, () => output(false), "primary")}
+          {outputButton(
+            "Print…",
+            !image,
+            () => {
               confirm.value = "print";
-            }}
-          >
-            Print…
-          </button>
+            },
+            "",
+          )}
         </header>
         {confirm.value ? (
           <div className="row notice">
@@ -331,11 +333,16 @@ function Workspace() {
               </div>
             ) : (
               <div className="stack">
-                <div className="row group">
-                  {papers.map((s) =>
-                    choice(s, s === draft.paper, () => (draft.paper = s)),
-                  )}
-                </div>
+                {paperChoices(
+                  draft.paper,
+                  (paper) => {
+                    draft.paper = paper;
+                    edit();
+                  },
+                  "row group",
+                  "active",
+                  "choice",
+                )}
                 <div className="row group">
                   {choice(
                     "Portrait",
@@ -378,6 +385,15 @@ function Workspace() {
           <section className={narrow && !showProof.value ? "hidden" : "proof"}>
             <div className="row">
               <strong className="grow">Print preview</strong>
+              {rotationControls(
+                "Rotate preview left",
+                "Rotate preview right",
+                (delta) => {
+                  turns = (turns + delta + 4) % 4;
+                  refresh(false);
+                },
+                "choice",
+              )}
               <span className="help">
                 {w} × {size.height} mm
               </span>
@@ -387,18 +403,16 @@ function Workspace() {
               style={"min-height:" + Math.floor(width / ratio) + "px;"}
             >
               {image ? (
-                <img
-                  className="sheet"
-                  src={image}
-                  alt="Sheet preview"
-                  style={
-                    "width:" +
+                proofImage(
+                  image,
+                  "Sheet preview",
+                  "sheet",
+                  "width:" +
                     width +
                     "px;height:" +
                     Math.floor(width / ratio) +
-                    "px;"
-                  }
-                />
+                    "px;",
+                )
               ) : (
                 <span>
                   Preview unavailable. Shorten the heading or split the text
@@ -425,26 +439,22 @@ function Workspace() {
                 )}
               </div>
             ) : null}
-            <div className="row center">
-              <button disabled={!side} onClick={() => browse(-1)}>
-                Back
-              </button>
-              <strong>
-                {draft.booklet
-                  ? "Sheet " +
-                    (Math.floor(side / 2) + 1) +
-                    " of " +
-                    order.length / 2 +
-                    (side % 2 ? " · Back" : " · Front")
-                  : "Page " + (side + 1) + " of " + count}
-              </strong>
-              <button
-                disabled={side + 1 === order.length}
-                onClick={() => browse(1)}
-              >
-                Next
-              </button>
-            </div>
+            {navigation({
+              index: side,
+              count: order.length,
+              select: browse,
+              row: "row center",
+              button: "",
+              previous: "Back",
+              next: "Next",
+              caption: draft.booklet
+                ? "Sheet " +
+                  (Math.floor(side / 2) + 1) +
+                  " of " +
+                  order.length / 2 +
+                  (side % 2 ? " · Back" : " · Front")
+                : "Page " + (side + 1) + " of " + count,
+            })}
           </section>
         </div>
       </div>

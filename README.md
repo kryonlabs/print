@@ -13,3 +13,9 @@ From `kryon/print` in the Projects checkout run `../../ziran/ziran install`, `ma
 `python3 tests/native.py` runs the Linux application in a private Xvfb session with temporary storage. It requires X11 utilities, xdotool, ImageMagick and Poppler. It never submits a print job.
 
 `document.ts` maps editable pages to the public PDF types and binds logical pages to sides returned by `ziran/print/booklet`. Rendering, wrapping, PDF creation and printer transport stay in the shared modules.
+
+## Using the workspace
+
+Import `kryon/print/workspace` from the source package. The entry has no window, draft store, theme or startup code. Supply `PrintDocument` with prepared PDF pages, a font and layout. `renderProof` takes a zero-based physical side and preview-only quarter turns. Supply reading order for single pages or imposed order for folded sheets. `savePdf` exports the entire supplied sequence. Call `submitPdf` only after the user requests printing.
+
+Use `paperChoices`, `rotationControls`, `proofImage`, `navigation` and `outputButton` with the embedding app’s labels, classes and callbacks. The caller owns the selected page or side, proof cache and output permissions.

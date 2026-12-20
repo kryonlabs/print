@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "name": "kryon/print",
+  "description": "Print controls and document proofs for portable applications.",
+  "entries": {
+    "workspace": { "source": "workspace.tsx", "kind": "library" }
+  },
+  "dependencies": { "ziran/pdf": "latest", "ziran/print": "latest" }
+}
