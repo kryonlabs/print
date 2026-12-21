@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Build on the Lua-free Ziran host cohort.
+- Run the native GUI test without reaching the desktop session bus or Wayland, and keep its screenshots inside the temporary directory it removes.
 - Pin `ziran/pdf` and `ziran/print` to exact public commits in the package descriptor.
 - Share document proof, paper, preview rotation, navigation and output controls through the workspace library.
 

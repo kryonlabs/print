@@ -11,11 +11,18 @@ import time
 
 if __name__ == '__main__' and len(sys.argv) == 1:
     env = os.environ.copy()
-    for key in ('DISPLAY', 'WAYLAND_DISPLAY', 'XAUTHORITY', 'DBUS_SESSION_BUS_ADDRESS'):
+    for key in ('DISPLAY', 'WAYLAND_DISPLAY', 'XAUTHORITY', 'DBUS_SESSION_BUS_ADDRESS', 'XDG_RUNTIME_DIR'):
         env.pop(key, None)
-    with tempfile.TemporaryDirectory() as home:
+    # A short home keeps the export notice on one line, so the fixed control
+    # positions below hold however long $TMPDIR is.
+    with tempfile.TemporaryDirectory(prefix='kp-', dir='/tmp') as root:
+        home = root + '/h'
+        os.mkdir(home)
+        os.mkdir(root + '/s')
+        # No route to the desktop's session or accessibility bus, and no autolaunch.
         env.update(HOME=home, XDG_CONFIG_HOME=home+'/config', XDG_DATA_HOME=home+'/data',
-                   HARMONY_DESKTOP_RECOVERY='0')
+                   HARMONY_DESKTOP_RECOVERY='0', NO_AT_BRIDGE='1',
+                   DBUS_SESSION_BUS_ADDRESS='unix:path=' + home + '/no-session-bus')
         sp.run(['xvfb-run', '-a', '-s', '-screen 0 1300x900x24', sys.executable,
                 __file__, home], check=True, env=env)
     sys.exit()
@@ -24,8 +31,8 @@ home = Path(sys.argv[1])
 assert os.environ['HOME'] == str(home) and os.environ['HARMONY_DESKTOP_RECOVERY'] == '0'
 draft = home/'data/ziran/kryon-print/draft.json'
 draft.parent.mkdir(parents=True)
-shots = Path(tempfile.mkdtemp(prefix='print-proofs-',dir='/tmp'))
-print(shots, flush=True)
+# Screenshots and proofs sit beside the temporary home and go with it.
+shots = home.parent/'s'
 
 def run(*args):
     return sp.check_output(args, text=True, timeout=8).strip()
