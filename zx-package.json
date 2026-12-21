@@ -5,5 +5,8 @@
   "entries": {
     "workspace": { "source": "workspace.tsx", "kind": "library" }
   },
-  "dependencies": { "ziran/pdf": "latest", "ziran/print": "latest" }
+  "dependencies": {
+    "ziran/pdf": "f51c55a6fe8a1c29f6e012d0bda8c449c5f705fc",
+    "ziran/print": "6098d14cbe550c1f84b0c1151d328c9b73caf9c3"
+  }
 }
