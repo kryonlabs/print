@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Pin the settled SDK cohort, including `pdf eec7c88`, `ui a7e1001` and `mui dba848d`.
 - Build on the Lua-free Ziran host cohort.
 - Run the native GUI test without reaching the desktop session bus or Wayland, and keep its screenshots inside the temporary directory it removes.
 - Pin `ziran/pdf` and `ziran/print` to exact public commits in the package descriptor.

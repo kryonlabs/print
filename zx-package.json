@@ -6,7 +6,7 @@
     "workspace": { "source": "workspace.tsx", "kind": "library" }
   },
   "dependencies": {
-    "ziran/pdf": "f51c55a6fe8a1c29f6e012d0bda8c449c5f705fc",
-    "ziran/print": "6098d14cbe550c1f84b0c1151d328c9b73caf9c3"
+    "ziran/pdf": "eec7c88995f13255d2568fbd8ba82ab3610577b4",
+    "ziran/print": "a21cd34fe95fecf244764729043f7be41a88402b"
   }
 }
